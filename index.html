@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중1 국어 시 창작 수업 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .step-card {
+            transition: transform 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+        .gemini-gradient {
+            background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #3498db;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* PDF 인쇄 최적화 설정 */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+            body { 
+                background-color: white !important; 
+                padding: 0 !important; 
+                margin: 0 !important;
+            }
+            .no-print { 
+                display: none !important; 
+            }
+            #capture-area {
+                max-width: 100% !important;
+                width: 100% !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+            }
+            .shadow-2xl, .shadow-xl, .shadow-lg, .shadow-sm { 
+                box-shadow: none !important; 
+            }
+            .rounded-3xl, .rounded-xl, .rounded-2xl { 
+                border-radius: 0.5rem !important;
+            }
+            .bg-gradient-to-r, .bg-gradient-to-b {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div id="capture-area" class="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden border border-gray-100">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-8 text-white text-center">
+            <h1 class="text-3xl md:text-4xl font-black mb-2 tracking-tight">📝 내 마음을 담은 시 쓰기</h1>
+            <p class="text-indigo-100 text-lg">중학교 1학년 국어 [시 창작] 3차시 프로젝트</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="p-6 md:p-10">
+            <!-- Intro -->
+            <div class="text-center mb-12">
+                <span class="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full text-sm font-bold uppercase">Process</span>
+                <h2 class="text-2xl font-bold mt-2 text-gray-800">관찰하고, 느끼고, 창작하는 3단계</h2>
+            </div>
+
+            <!-- Steps -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="step-card bg-blue-50 border-t-4 border-blue-500 p-6 rounded-xl shadow-sm text-center">
+                    <div class="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-blue-800">1차시: 관찰</h3>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">시인의 눈으로 세상 보기</p>
+                    <div class="bg-white p-3 rounded-lg text-left text-sm border border-blue-100">
+                        <p class="font-bold text-blue-600 mb-1 text-xs uppercase">Activity</p>
+                        <p class="text-gray-700">사물을 은유 기법으로 표현한 <strong>'비유 사전'</strong> 만들기</p>
+                    </div>
+                </div>
+
+                <div class="step-card bg-pink-50 border-t-4 border-pink-500 p-6 rounded-xl shadow-sm text-center">
+                    <div class="w-16 h-16 bg-pink-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-pink-800">2차시: 형상화</h3>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">내 마음의 풍경 그리기</p>
+                    <div class="bg-white p-3 rounded-lg text-left text-sm border border-pink-100">
+                        <p class="font-bold text-pink-600 mb-1 text-xs uppercase">Activity</p>
+                        <p class="text-gray-700">감정을 색깔과 촉감으로 묘사하는 <strong>'감정 컬러링 시'</strong> 쓰기</p>
+                    </div>
+                </div>
+
+                <div class="step-card bg-emerald-50 border-t-4 border-emerald-500 p-6 rounded-xl shadow-sm text-center">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-emerald-800">3차시: 창작</h3>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">나도 이제 진짜 시인!</p>
+                    <div class="bg-white p-3 rounded-lg text-left text-sm border border-emerald-100">
+                        <p class="font-bold text-emerald-600 mb-1 text-xs uppercase">Activity</p>
+                        <p class="text-gray-700">완성된 시를 엮어 <strong>'모둠 시집'</strong>을 만들고 공감 나누기</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Tools Section (no-print) -->
+            <div class="no-print mb-12 border-2 border-dashed border-purple-300 rounded-3xl p-6 bg-gradient-to-b from-white to-purple-50">
+                <div class="flex items-center justify-center mb-6">
+                    <h3 class="text-2xl font-black text-transparent bg-clip-text gemini-gradient">✨ Gemini AI 시 창작 도우미</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <label class="block font-bold text-gray-700">어떤 주제로 시를 써볼까요?</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="keyword-input" placeholder="예: 떡볶이, 짝꿍..." class="flex-1 border-2 border-purple-200 rounded-xl px-4 py-2 focus:outline-none focus:border-purple-500">
+                            <button onclick="generateIdea()" id="btn-idea" class="bg-purple-600 text-white px-4 py-2 rounded-xl font-bold hover:bg-purple-700 transition">영감 얻기</button>
+                        </div>
+                        <div id="idea-output" class="hidden p-4 bg-white rounded-xl border border-purple-100 text-sm italic text-gray-700"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="block font-bold text-gray-700">내가 쓴 시를 완성해요!</label>
+                        <textarea id="poem-input" rows="3" placeholder="여기에 시를 입력하세요..." class="w-full border-2 border-purple-200 rounded-xl px-4 py-2 focus:outline-none focus:border-purple-500"></textarea>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="visualizePoem()" id="btn-visual" class="flex-1 bg-indigo-600 text-white px-3 py-2 rounded-xl font-bold hover:bg-indigo-700 transition text-xs">시화 생성</button>
+                            <button onclick="readPoem()" id="btn-audio" class="flex-1 bg-pink-600 text-white px-3 py-2 rounded-xl font-bold hover:bg-pink-700 transition text-xs">AI 낭독</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="visual-output" class="hidden mt-8 text-center space-y-4">
+                    <div id="image-container" class="relative inline-block rounded-2xl overflow-hidden shadow-xl border-4 border-white"></div>
+                </div>
+            </div>
+
+            <!-- Teacher Tips -->
+            <div class="bg-gray-50 rounded-2xl p-6 md:p-8 border border-gray-200 mb-8">
+                <h3 class="text-xl font-black mb-6 text-gray-800 flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                    선생님을 위한 지도 꿀팁
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-start">
+                        <div class="bg-yellow-100 p-2 rounded-lg mr-4"><i class="fas fa-comment-dots text-yellow-600"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1 text-sm">용어는 쉽게!</h4>
+                            <p class="text-xs text-gray-600">이론보다 생생한 예시로 비유와 심상을 익히게 해주세요.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-lg mr-4"><i class="fas fa-heart text-blue-600"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1 text-sm">정답은 없다!</h4>
+                            <p class="text-xs text-gray-600">아이들의 솔직한 감정 표현을 최우선으로 격려해주세요.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-purple-100 p-2 rounded-lg mr-4"><i class="fas fa-thumbs-up text-purple-600"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1 text-sm">폭풍 리액션!</h4>
+                            <p class="text-xs text-gray-600">창의적인 시가 나오면 학급 게시판에 전시해 자존감을 높여주세요!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Section (no-print) -->
+            <div class="no-print border-2 border-indigo-200 rounded-2xl p-6 bg-indigo-50 text-center space-y-4">
+                <div class="flex items-center justify-center space-x-2 text-indigo-700 mb-2">
+                    <i class="fas fa-file-export text-2xl"></i>
+                    <span class="font-bold">수업 계획안 파일로 저장하기</span>
+                </div>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button id="export-btn" onclick="exportToPDF()" class="bg-indigo-700 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-indigo-800 transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PDF로 저장</span>
+                    </button>
+                    <button id="word-btn" onclick="exportToWord()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-700 transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-file-word"></i>
+                        <span>Word(docx) 다운로드</span>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-2 italic">※ PDF 저장이 안 될 경우 Ctrl+P를 눌러주세요.</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 p-4 text-center">
+            <p class="text-gray-400 text-xs">© 2024 중학교 1학년 국어과 수업 자료실 | Powered by Gemini AI</p>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; 
+
+        // PDF Export
+        function exportToPDF() {
+            const btn = document.getElementById('export-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '인쇄창 로딩 중...';
+            
+            setTimeout(() => {
+                try {
+                    window.print();
+                } catch (e) {
+                    alert('브라우저 설정에서 인쇄 기능을 허용해주세요.');
+                } finally {
+                    btn.innerHTML = originalText;
+                }
+            }, 500);
+        }
+
+        // Word Export (HTML to DOCX conversion simulation)
+        function exportToWord() {
+            const content = document.getElementById('capture-area').innerHTML;
+            
+            // Basic HTML to Word doc format (mhtml based)
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
+                "xmlns:w='urn:schemas-microsoft-com:office:word' "+
+                "xmlns='http://www.w3.org/TR/REC-html40'>"+
+                "<head><meta charset='utf-8'><title>수업 계획안</title><style>" +
+                "body { font-family: 'Malgun Gothic', sans-serif; }" +
+                "h1 { color: #4f46e5; text-align: center; }" +
+                ".step-card { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }" +
+                "</style></head><body>";
+            const footer = "</body></html>";
+            
+            const sourceHTML = header + content + footer;
+            
+            const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+            const fileDownload = document.createElement("a");
+            document.body.appendChild(fileDownload);
+            fileDownload.href = source;
+            fileDownload.download = '시_창작_수업_계획안.doc';
+            fileDownload.click();
+            document.body.removeChild(fileDownload);
+        }
+
+        async function fetchGemini(prompt, systemPrompt = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let retries = 0;
+            const delays = [1000, 2000, 4000, 8000, 16000];
+
+            while (retries < 5) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (err) {
+                    retries++;
+                    if (retries === 5) throw err;
+                    await new Promise(r => setTimeout(r, delays[retries-1]));
+                }
+            }
+        }
+
+        async function generateIdea() {
+            const keyword = document.getElementById('keyword-input').value;
+            if (!keyword) return;
+
+            const btn = document.getElementById('btn-idea');
+            const output = document.getElementById('idea-output');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span>';
+            output.classList.remove('hidden');
+            output.innerText = '영감을 찾는 중...';
+
+            const systemPrompt = "당신은 중학교 1학년 수준의 친절한 시 창작 조력자입니다. 사용자가 입력한 키워드를 바탕으로 시를 쓸 때 도움이 될 만한 관찰 포인트나 참신한 비유 한 문장을 제안하세요.";
+            const prompt = `키워드: ${keyword}. 한 줄 영감 제안해줘.`;
+
+            try {
+                const result = await fetchGemini(prompt, systemPrompt);
+                output.innerText = result;
+            } catch (err) {
+                output.innerText = '다시 시도해주세요.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '영감 얻기';
+            }
+        }
+
+        async function visualizePoem() {
+            const poem = document.getElementById('poem-input').value;
+            if (!poem) return;
+
+            const btn = document.getElementById('btn-visual');
+            const outputArea = document.getElementById('visual-output');
+            const imgContainer = document.getElementById('image-container');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span>';
+            outputArea.classList.remove('hidden');
+            imgContainer.innerHTML = '<div class="p-8 text-gray-500 italic text-sm">시의 분위기를 그리는 중...</div>';
+
+            try {
+                const analysisPrompt = `시 내용: "${poem}". 이 시의 분위기를 나타내는 부드러운 수채화풍의 영어 이미지 생성 프롬프트를 작성해줘. 프롬프트만 영어로 출력해.`;
+                const imagePrompt = await fetchGemini(analysisPrompt, "You are a prompt engineer for image generation AI.");
+
+                const imgUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                const imgPayload = { instances: { prompt: imagePrompt }, parameters: { sampleCount: 1 } };
+                
+                const response = await fetch(imgUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(imgPayload)
+                });
+                const result = await response.json();
+                
+                if (result.predictions?.[0]?.bytesBase64Encoded) {
+                    const base64Data = result.predictions[0].bytesBase64Encoded;
+                    imgContainer.innerHTML = `<img src="data:image/png;base64,${base64Data}" alt="Poem Image" class="max-w-full h-auto rounded-xl mx-auto shadow-inner">`;
+                } else {
+                    throw new Error('fail');
+                }
+            } catch (err) {
+                imgContainer.innerHTML = '<div class="p-8 text-red-500 text-sm">그림 생성에 실패했습니다.</div>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '시화 생성';
+            }
+        }
+
+        async function readPoem() {
+            const poem = document.getElementById('poem-input').value;
+            if (!poem) return;
+
+            const btn = document.getElementById('btn-audio');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span>';
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: `다정한 목소리로 낭독해줘: ${poem}` }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+                    }
+                };
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const audioData = result.candidates[0].content.parts[0].inlineData.data;
+
+                const binaryString = atob(audioData);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+                
+                const buffer = new ArrayBuffer(44 + bytes.byteLength);
+                const view = new DataView(buffer);
+                const writeString = (offset, string) => {
+                    for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i));
+                };
+                writeString(0, 'RIFF');
+                view.setUint32(4, 36 + bytes.byteLength, true);
+                writeString(8, 'WAVE');
+                writeString(12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, 24000, true);
+                view.setUint32(28, 48000, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeString(36, 'data');
+                view.setUint32(40, bytes.byteLength, true);
+                new Uint8Array(buffer, 44).set(bytes);
+
+                const blob = new Blob([buffer], { type: 'audio/wav' });
+                const audioUrl = URL.createObjectURL(blob);
+                new Audio(audioUrl).play();
+            } catch (err) {
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'AI 낭독';
+            }
+        }
+    </script>
+</body>
+</html>
